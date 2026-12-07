@@ -46,7 +46,7 @@
                 <artifactId>javafx-maven-plugin</artifactId>
                 <version>0.0.8</version>
                 <configuration>
-                    <mainClass>cl.ac_racer_honda.HelloApplication</mainClass>
+                    <mainClass>cl.ac_racer_honda.App</mainClass>
                 </configuration>
             </plugin>
         </plugins>

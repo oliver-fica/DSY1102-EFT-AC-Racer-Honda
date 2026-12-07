@@ -85,7 +85,7 @@ public abstract class ArticuloHonda{
     public int getPrecioBase() { return precioBase; }
 
     public void setPrecioBase(int precioBase) {
-        if (precioBase < 0) {
+        if (precioBase <= 0) {
             throw new IllegalArgumentException("El precio base debe ser un entero mayor que 0.");
         }
         this.precioBase = precioBase;
