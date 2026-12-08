@@ -1,8 +1,5 @@
 package cl.ac_racer_honda.model;
-/**
- * Datos comunes de todos los miembros registrados en la Atalaya de la Liga de la Justicia.
- * El identificador (id) vale 0 mientras el héroe no ha sido almacenado.
- */
+
 public abstract class ArticuloHonda{
 
     public static final int ANIO_MINIMO = 1985;
@@ -11,15 +8,16 @@ public abstract class ArticuloHonda{
     private int id;
     private String nombre;
     private String modelo;
-    private int anio_fabricacion;
+    private int anioFabricacion;
     private String condicion;
     private int precioBase;
 
-    protected ArticuloHonda(String nombre, String modelo, int anio_fabricacion, String condicion, int precioBase) {
+    protected ArticuloHonda(String nombre, String modelo, int anioFabricacion, String condicion, int precioBase) {
         setNombre(nombre);
         setModelo(modelo);
-        setAniofabricacion(anio_fabricacion);
+        setAnioFabricacion(anioFabricacion);
         setIsCondicion(condicion);
+        setPrecioBase(precioBase);
     }
 
     public int getId() {
@@ -55,15 +53,15 @@ public abstract class ArticuloHonda{
         this.modelo = modelo.trim();
     }
 
-    public int getAnio_fabricacion() {
-        return anio_fabricacion;
+    public int getAnioFabricacion() {
+        return anioFabricacion;
     }
 
-    public void setAniofabricacion(int anio_fabricacion) {
-        if (anio_fabricacion > ANIO_MINIMO || anio_fabricacion < ANIO_ACTUAL) {
-            throw new IllegalArgumentException("El nivel de amenaza debe estar entre 1 y 10.");
+    public void setAnioFabricacion(int anioFabricacion) {
+        if (anioFabricacion < ANIO_MINIMO || anioFabricacion > ANIO_ACTUAL) {
+            throw new IllegalArgumentException("El año de fabricación debe estar entre 1985 y 2026");
         }
-        this.anio_fabricacion = anio_fabricacion;
+        this.anioFabricacion = anioFabricacion;
     }
 
     public String getCondicion() { return condicion; }
@@ -85,15 +83,15 @@ public abstract class ArticuloHonda{
     public int getPrecioBase() { return precioBase; }
 
     public void setPrecioBase(int precioBase) {
-        if (precioBase < 0) {
+        if (precioBase <= 0) {
             throw new IllegalArgumentException("El precio base debe ser un entero mayor que 0.");
         }
         this.precioBase = precioBase;
     }
 
-    /** @return tipo de héroe: "Metahumano" o "Vigilante". */
+
     public abstract String getTipo();
 
-    /** @return presupuesto mensual operativo asignado por la Atalaya, en dólares. */
+
     public abstract int calcularPrecioFinal();
 }
