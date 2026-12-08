@@ -1,10 +1,13 @@
 module cl.ac_racer_honda {
     requires javafx.controls;
     requires javafx.fxml;
-
+    requires java.sql;
 
     opens cl.ac_racer_honda to javafx.fxml;
+    opens cl.ac_racer_honda.controller to javafx.fxml;
+
     exports cl.ac_racer_honda;
     exports cl.ac_racer_honda.controller;
-    opens cl.ac_racer_honda.controller to javafx.fxml;
+    exports cl.ac_racer_honda.conexion;
+    exports cl.ac_racer_honda.dao;
 }
