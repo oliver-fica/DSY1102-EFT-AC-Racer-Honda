@@ -7,8 +7,8 @@ public class RepuestoMotorTransmision extends ArticuloHonda implements AplicaGar
     private int cilindradaMotor;
     private String tipoTransmision;
 
-    public RepuestoMotorTransmision(String nombre, String modelo, int anio_fabricacion, String condicion, int precioBase, int cilindradaMotor, String tipoTransmision) {
-        super(nombre,modelo,anio_fabricacion,condicion,precioBase);
+    public RepuestoMotorTransmision(String codigo, int idProveedor,String nombre, String modelo, int anioFabricacion, String condicion, int precioBase, int cilindradaMotor, String tipoTransmision) {
+        super(codigo,idProveedor,nombre,modelo,anioFabricacion,condicion,precioBase);
         setCilindradaMotor(cilindradaMotor);
         setTipoTransmision(tipoTransmision);
     }
@@ -56,7 +56,8 @@ public class RepuestoMotorTransmision extends ArticuloHonda implements AplicaGar
         int total = getPrecioBase();
         if (cilindradaMotor > 2000) {
             total += 15000;
-        } if ("Importado".equalsIgnoreCase(getCondicion())) {
+        }
+        if ("Importado".equalsIgnoreCase(getCondicion())) {
             total += 8000;
         }
         return total;

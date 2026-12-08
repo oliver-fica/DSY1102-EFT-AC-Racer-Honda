@@ -4,8 +4,8 @@ public class AccesorioIluminacion extends ArticuloHonda implements AplicaGaranti
     private String voltaje;
     private boolean original;
 
-    public AccesorioIluminacion(String nombre, String modelo, int anioFabricacion, String condicion, int precioBase, String voltaje, boolean original) {
-        super(nombre, modelo, anioFabricacion, condicion, precioBase);
+    public AccesorioIluminacion(String codigo, int idProveedor, String nombre, String modelo, int anioFabricacion, String condicion, int precioBase, String voltaje, boolean original) {
+        super(codigo, idProveedor, nombre, modelo, anioFabricacion, condicion, precioBase);
         setVoltaje(voltaje);
         setOriginal(original);
     }

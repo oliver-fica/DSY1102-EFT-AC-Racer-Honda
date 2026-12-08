@@ -7,8 +7,8 @@ public class SuspensionChasis extends ArticuloHonda {
     private String posicionEje;
     private double pesoKg;
 
-    public SuspensionChasis(String nombre, String modelo, int anioFabricacion, String condicion, int precioBase, String posicionEje, double pesoKg) {
-        super(nombre, modelo, anioFabricacion, condicion, precioBase);
+    public SuspensionChasis(String codigo, int idProveedor, String nombre, String modelo, int anioFabricacion, String condicion, int precioBase, String posicionEje, double pesoKg) {
+        super(codigo, idProveedor, nombre, modelo, anioFabricacion, condicion, precioBase);
         setPosicionEje(posicionEje);
         setPesoKg(pesoKg);
     }
