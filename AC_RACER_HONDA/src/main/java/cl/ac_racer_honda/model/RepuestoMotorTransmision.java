@@ -56,7 +56,7 @@ public class RepuestoMotorTransmision extends ArticuloHonda implements AplicaGar
         int total = getPrecioBase();
         if (cilindradaMotor > 2000) {
             total += 15000;
-        } else if ("Importado".equalsIgnoreCase(getCondicion())) {
+        } if ("Importado".equalsIgnoreCase(getCondicion())) {
             total += 8000;
         }
         return total;

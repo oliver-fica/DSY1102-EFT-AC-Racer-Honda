@@ -2,12 +2,12 @@ package cl.ac_racer_honda.model;
 
 public class AccesorioIluminacion extends ArticuloHonda implements AplicaGarantia {
     private String voltaje;
-    private boolean esOriginal;
+    private boolean original;
 
-    public AccesorioIluminacion(String nombre, String modelo, int anioFabricacion, String condicion, int precioBase, String voltaje, boolean esOriginal) {
+    public AccesorioIluminacion(String nombre, String modelo, int anioFabricacion, String condicion, int precioBase, String voltaje, boolean original) {
         super(nombre, modelo, anioFabricacion, condicion, precioBase);
         setVoltaje(voltaje);
-        setEsOriginal(esOriginal);
+        setOriginal(original);
     }
 
     public String getVoltaje() {
@@ -30,31 +30,31 @@ public class AccesorioIluminacion extends ArticuloHonda implements AplicaGaranti
         }
     }
 
-    public boolean isEsOriginal() {
-        return esOriginal;
+    public boolean isOriginal() {
+        return original;
     }
 
-    public String getEsOriginal() {
-            if (esOriginal) {
+    public String getOriginalTexto() {
+            if (original) {
                 return "Si";
             } else {
                 return "No";
             }
         }
 
-    public void setEsOriginal(boolean esOriginal) {
-        this.esOriginal = esOriginal;
+    public void setOriginal(boolean original) {
+        this.original = original;
     }
 
-    public void setEsOriginalDesdeTexto(String valor) {
+    public void setOriginalTexto(String valor) {
         if (valor == null || valor.isBlank()) {
             throw new IllegalArgumentException("Debe indicar si es original ('Si' o 'No').");
         }
         String normalizada = valor.trim();
         if (normalizada.equalsIgnoreCase("Si") || normalizada.equalsIgnoreCase("Sí")) {
-            this.esOriginal = true;
+            this.original = true;
         } else if (normalizada.equalsIgnoreCase("No")) {
-            this.esOriginal = false;
+            this.original = false;
         } else {
             throw new IllegalArgumentException("El valor de original debe ser 'Si' o 'No'.");
         }
@@ -68,7 +68,7 @@ public class AccesorioIluminacion extends ArticuloHonda implements AplicaGaranti
     @Override
     public int calcularPrecioFinal() {
         int base = getPrecioBase();
-        if (esOriginal) {
+        if (original) {
             return base + 12000;
         }
         if (base > 20000) {
@@ -79,7 +79,7 @@ public class AccesorioIluminacion extends ArticuloHonda implements AplicaGaranti
 
     @Override
     public int calcularMesesGarantia() {
-            if (esOriginal) {
+            if (original) {
                 return 12;
             } else {
                 return 3;
