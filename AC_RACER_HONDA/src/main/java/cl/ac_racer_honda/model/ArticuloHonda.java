@@ -17,6 +17,8 @@ public abstract class ArticuloHonda{
 
 
     protected ArticuloHonda(String codigo, int idProveedor, String nombre, String modelo, int anioFabricacion, String condicion, int precioBase) {
+        setCodigo(codigo);
+        setIdProveedor(idProveedor);
         setNombre(nombre);
         setModelo(modelo);
         setAnioFabricacion(anioFabricacion);
@@ -33,6 +35,10 @@ public abstract class ArticuloHonda{
             throw new IllegalArgumentException("El identificador no puede ser negativo.");
         }
         this.id = id;
+    }
+
+    public String getCodigo() {
+        return codigo;
     }
 
     public void setCodigo(String codigo) {
