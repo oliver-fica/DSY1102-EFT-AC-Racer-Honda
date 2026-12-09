@@ -12,5 +12,4 @@ module cl.ac_racer_honda {
     exports cl.ac_racer_honda.conexion;
     exports cl.ac_racer_honda.dao;
     exports cl.ac_racer_honda.model;
-    exports cl.ac_racer_honda.repository;
 }
