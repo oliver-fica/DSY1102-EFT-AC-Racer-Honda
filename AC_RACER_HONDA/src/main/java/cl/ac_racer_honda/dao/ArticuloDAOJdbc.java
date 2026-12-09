@@ -189,8 +189,6 @@ public class ArticuloDAOJdbc implements ArticuloDAO {
             throw new PersistenciaException("Error al verificar el código del artículo: " + e.getMessage(), e);
         }
     }
-
-    // Método auxiliar para asignar las columnas propias de cada subtipo o dejarlas en NULL
     private void asignarCamposPorTipo(PreparedStatement ps, ArticuloHonda articulo, int idxTipo, int idxInicio)
             throws SQLException, PersistenciaException {
 
@@ -228,7 +226,7 @@ public class ArticuloDAOJdbc implements ArticuloDAO {
             case "En revisión" -> 2;
             case "Disponible" -> 3;
             case "Agotado" -> 4;
-            default -> 1; // Ingresado
+            default -> 1;
         };
     }
 

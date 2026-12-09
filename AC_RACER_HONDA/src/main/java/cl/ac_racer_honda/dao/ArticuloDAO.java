@@ -9,4 +9,4 @@ public interface ArticuloDAO {
     void actualizar(ArticuloHonda articulo) throws PersistenciaException;
     void eliminar(int id) throws PersistenciaException;
     boolean existeCodigo(String codigo) throws PersistenciaException;
-}
+} 
