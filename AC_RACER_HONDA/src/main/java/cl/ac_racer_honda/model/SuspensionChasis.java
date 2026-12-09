@@ -53,7 +53,7 @@ public class SuspensionChasis extends ArticuloHonda {
 
     @Override
     public int calcularPrecioFinal() {
-        int total = (int)(getPrecioBase() + (pesoKg * 2500.0));
+        int total = (int)(getPrecioBase() + (pesoKg * 2500));
         if ("Importado".equalsIgnoreCase(getCondicion())) {
             total += 10000;
         }
