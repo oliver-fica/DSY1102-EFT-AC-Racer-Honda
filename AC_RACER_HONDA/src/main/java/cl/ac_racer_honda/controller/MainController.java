@@ -64,7 +64,6 @@ public class MainController {
     @FXML private CheckBox chkOriginal;
 
     @FXML private Button btnRegistrar;
-    @FXML private Button btnCancelar;
 
     @FXML private TableView<ArticuloHonda> tabla;
     @FXML private TableColumn<ArticuloHonda, Integer> colId;
@@ -87,6 +86,7 @@ public class MainController {
     private final ObservableList<ArticuloHonda> listaArticulos = FXCollections.observableArrayList();
 
     private ArticuloHonda articuloEnEdicion = null;
+    private Proveedor proveedorEnEdicion = null;
 
     @FXML
     public void initialize() {
@@ -149,7 +149,7 @@ public class MainController {
         colEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
 
         colPrecioFinal.setCellValueFactory(dato ->
-                new SimpleIntegerProperty((int) dato.getValue().calcularPrecioFinal()).asObject()
+                new SimpleIntegerProperty(dato.getValue().calcularPrecioFinal()).asObject()
         );
 
         colGarantia.setCellValueFactory(dato -> {
@@ -204,17 +204,26 @@ public class MainController {
         }
 
         try {
-            if (proveedorDAO.existeRut(rut)) {
-                mostrarMensaje("Ya existe un proveedor registrado con el RUT " + rut + ".", true);
-                return;
+            if (proveedorEnEdicion == null) {
+                if (proveedorDAO.existeRut(rut)) {
+                    mostrarMensaje("Ya existe un proveedor registrado con el RUT " + rut + ".", true);
+                    return;
+                }
+
+                Proveedor nuevo = new Proveedor(rut, nombre, telefono, sucursal);
+                proveedorDAO.insertar(nuevo);
+                listaProveedores.add(nuevo);
+                mostrarMensaje("Proveedor registrado correctamente.", false);
+            } else {
+                Proveedor proveedor = new Proveedor(rut, nombre, telefono, sucursal);
+                proveedor.setId(proveedorEnEdicion.getId());
+                proveedorDAO.actualizar(proveedor);
+
+                listaProveedores.setAll(proveedorDAO.listarTodos());
+                mostrarMensaje("Proveedor actualizado correctamente.", false);
             }
 
-            Proveedor nuevo = new Proveedor(rut, nombre, telefono, sucursal);
-            proveedorDAO.insertar(nuevo);
-
-            listaProveedores.add(nuevo);
             limpiarFormularioProveedor();
-            mostrarMensaje("Proveedor registrado correctamente.", false);
         } catch (IllegalArgumentException e) {
             mostrarMensaje("Dato inválido: " + e.getMessage(), true);
         } catch (PersistenciaException e) {
@@ -223,6 +232,10 @@ public class MainController {
     }
 
     private void limpiarFormularioProveedor() {
+        proveedorEnEdicion = null;
+        btnRegistrarProveedor.setText("Registrar proveedor");
+        txtRut.setDisable(false);
+
         txtRut.clear();
         txtNombreProveedor.clear();
         txtTelefono.clear();
@@ -272,17 +285,14 @@ public class MainController {
                 articulo.setEstado("Ingresado");
                 articuloDAO.insertar(articulo);
                 listaArticulos.add(articulo);
-                mostrarMensaje("Artículo registrado correctamente.", false);
+                mostrarMensaje(describir(articulo) + " registrado correctamente.", false);
             } else {
                 articulo.setId(articuloEnEdicion.getId());
                 articulo.setEstado(articuloEnEdicion.getEstado());
                 articuloDAO.actualizar(articulo);
 
-                int indice = listaArticulos.indexOf(articuloEnEdicion);
-                if (indice >= 0) {
-                    listaArticulos.set(indice, articulo);
-                }
-                mostrarMensaje("Artículo actualizado correctamente.", false);
+                listaArticulos.setAll(articuloDAO.listarTodos());
+                mostrarMensaje(describir(articulo) + " actualizado correctamente.", false);
             }
 
             limpiarFormularioArticulo();
@@ -293,6 +303,58 @@ public class MainController {
         }
     }
 
+    @FXML
+    private void onEditarProveedor() {
+        Proveedor seleccionado = tablaProveedores.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarMensaje("Seleccione un proveedor de la tabla para editar.", true);
+            return;
+        }
+
+        proveedorEnEdicion = seleccionado;
+        btnRegistrarProveedor.setText("Guardar cambios");
+        txtRut.setDisable(true);
+
+        txtRut.setText(seleccionado.getRut());
+        txtNombreProveedor.setText(seleccionado.getNombre());
+        txtTelefono.setText(seleccionado.getTelefono());
+        cbSucursal.setValue(seleccionado.getSucursal());
+
+        mostrarMensaje("Editando proveedor " + seleccionado.getRut() + ". Modifique los datos y presione Guardar cambios.", false);
+    }
+
+    @FXML
+    private void onCancelarProveedor() {
+        limpiarFormularioProveedor();
+        mostrarMensaje("Edición cancelada.", false);
+    }
+
+    @FXML
+    private void onEliminarProveedor() {
+        Proveedor seleccionado = tablaProveedores.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarMensaje("Seleccione un proveedor de la tabla para eliminar.", true);
+            return;
+        }
+
+        for (ArticuloHonda a : listaArticulos) {
+            if (a.getIdProveedor() == seleccionado.getId()) {
+                mostrarMensaje("No se puede eliminar: el proveedor tiene artículos asociados.", true);
+                return;
+            }
+        }
+
+        try {
+            proveedorDAO.eliminar(seleccionado.getId());
+            listaProveedores.remove(seleccionado);
+            if (seleccionado == proveedorEnEdicion) {
+                limpiarFormularioProveedor();
+            }
+            mostrarMensaje("Proveedor eliminado correctamente.", false);
+        } catch (PersistenciaException e) {
+            mostrarMensaje(e.getMessage(), true);
+        }
+    }
     private ArticuloHonda construirArticuloPorTipo(String tipo, String codigo, int idProveedor,
                                                    String nombre, String modelo, int anio,
                                                    String condicion, int precioBase) {
@@ -395,6 +457,26 @@ public class MainController {
     }
 
     @FXML
+    private void onEliminar() {
+        ArticuloHonda seleccionado = tabla.getSelectionModel().getSelectedItem();
+        if (seleccionado == null) {
+            mostrarMensaje("Seleccione un artículo de la tabla para eliminar.", true);
+            return;
+        }
+
+        try {
+            articuloDAO.eliminar(seleccionado.getId());
+            listaArticulos.remove(seleccionado);
+            if (seleccionado == articuloEnEdicion) {
+                limpiarFormularioArticulo();
+            }
+            mostrarMensaje(describir(seleccionado) + " eliminado correctamente.", false);
+        } catch (PersistenciaException e) {
+            mostrarMensaje(e.getMessage(), true);
+        }
+    }
+
+    @FXML
     private void onAvanzarEstado() {
         ArticuloHonda seleccionado = tabla.getSelectionModel().getSelectedItem();
         if (seleccionado == null) {
@@ -402,25 +484,18 @@ public class MainController {
             return;
         }
 
-        String estadoActual = seleccionado.getEstado();
-        String siguienteEstado;
-
-        if ("Ingresado".equals(estadoActual)) {
-            siguienteEstado = "En revisión";
-        } else if ("En revisión".equals(estadoActual)) {
-            siguienteEstado = "Disponible";
-        } else if ("Disponible".equals(estadoActual)) {
-            siguienteEstado = "Agotado";
-        } else {
+        if (seleccionado.estaAgotado()) {
             mostrarMensaje("El artículo ya se encuentra en el estado final (Agotado).", true);
             return;
         }
 
+        String estadoActual = seleccionado.getEstado();
+
         try {
-            seleccionado.setEstado(siguienteEstado);
+            seleccionado.avanzarEstado();
             articuloDAO.actualizar(seleccionado);
             tabla.refresh();
-            mostrarMensaje("Estado actualizado a: " + siguienteEstado + ".", false);
+            mostrarMensaje("Estado actualizado a: " + seleccionado.getEstado() + ".", false);
         } catch (PersistenciaException e) {
             seleccionado.setEstado(estadoActual);
             mostrarMensaje("No se pudo actualizar el estado: " + e.getMessage(), true);
@@ -449,6 +524,10 @@ public class MainController {
         chkOriginal.setSelected(false);
 
         actualizarPanelesPorTipo();
+    }
+
+    private String describir(ArticuloHonda articulo) {
+        return articulo.getCodigo() + " (" + articulo.getTipo() + ")";
     }
 
     private void mostrarMensaje(String texto, boolean esError) {

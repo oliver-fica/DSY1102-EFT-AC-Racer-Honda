@@ -22,46 +22,6 @@ public class ArticuloDAOJdbc implements ArticuloDAO {
     private static final int TIPO_ACCESORIO = 3;
 
     @Override
-    public void insertar(ArticuloHonda articulo) throws PersistenciaException {
-        String sql = """
-                INSERT INTO articulo (codigo, id_tipo, id_estado, id_proveedor, nombre, modelo,
-                                      anio_fabricacion, condicion, precio_base,
-                                      cilindrada_motor, tipo_transmision,
-                                      posicion_eje, peso_kg,
-                                      voltaje, es_original)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
-                """;
-
-        try (Connection conn = ConexionBD.getConnection();
-             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
-
-            ps.setString(1, articulo.getCodigo());
-            ps.setInt(3, estadoAId(articulo.getEstado()));
-            ps.setInt(4, articulo.getIdProveedor());
-            ps.setString(5, articulo.getNombre());
-            ps.setString(6, articulo.getModelo());
-            ps.setInt(7, articulo.getAnioFabricacion());
-            ps.setString(8, articulo.getCondicion());
-            ps.setInt(9, articulo.getPrecioBase());
-
-            asignarCamposPorTipo(ps, articulo, 2, 10);
-
-            int filas = ps.executeUpdate();
-            if (filas == 0) {
-                throw new PersistenciaException("No se pudo guardar el artículo en la base de datos.");
-            }
-
-            try (ResultSet rs = ps.getGeneratedKeys()) {
-                if (rs.next()) {
-                    articulo.setId(rs.getInt(1));
-                }
-            }
-        } catch (SQLException e) {
-            throw new PersistenciaException("Error al registrar el artículo: " + e.getMessage(), e);
-        }
-    }
-
-    @Override
     public List<ArticuloHonda> listarTodos() throws PersistenciaException {
         List<ArticuloHonda> lista = new ArrayList<>();
         String sql = """
@@ -110,7 +70,6 @@ public class ArticuloDAOJdbc implements ArticuloDAO {
                             rs.getBoolean("es_original")
                     );
                 }
-
                 articulo.setId(id);
                 articulo.setEstado(idAEstado(idEstado));
                 lista.add(articulo);
@@ -120,6 +79,46 @@ public class ArticuloDAOJdbc implements ArticuloDAO {
         }
 
         return lista;
+    }
+
+    @Override
+    public void insertar(ArticuloHonda articulo) throws PersistenciaException {
+        String sql = """
+                INSERT INTO articulo (codigo, id_tipo, id_estado, id_proveedor, nombre, modelo,
+                                      anio_fabricacion, condicion, precio_base,
+                                      cilindrada_motor, tipo_transmision,
+                                      posicion_eje, peso_kg,
+                                      voltaje, es_original)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """;
+
+        try (Connection conn = ConexionBD.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+
+            ps.setString(1, articulo.getCodigo());
+            ps.setInt(3, estadoAId(articulo.getEstado()));
+            ps.setInt(4, articulo.getIdProveedor());
+            ps.setString(5, articulo.getNombre());
+            ps.setString(6, articulo.getModelo());
+            ps.setInt(7, articulo.getAnioFabricacion());
+            ps.setString(8, articulo.getCondicion());
+            ps.setInt(9, articulo.getPrecioBase());
+
+            asignarCamposPorTipo(ps, articulo, 2, 10);
+
+            int filas = ps.executeUpdate();
+            if (filas == 0) {
+                throw new PersistenciaException("No se pudo guardar el artículo en la base de datos.");
+            }
+
+            try (ResultSet rs = ps.getGeneratedKeys()) {
+                if (rs.next()) {
+                    articulo.setId(rs.getInt(1));
+                }
+            }
+        } catch (SQLException e) {
+            throw new PersistenciaException("Error al registrar el artículo: " + e.getMessage(), e);
+        }
     }
 
     @Override

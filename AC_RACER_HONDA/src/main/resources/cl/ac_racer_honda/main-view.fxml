@@ -27,7 +27,7 @@
 
     <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
 
-        <!-- ===================== PROVEEDORES ===================== -->
+
         <Tab text="Proveedores">
             <HBox spacing="16">
                 <padding>
@@ -57,7 +57,10 @@
                   </rowConstraints>
                     </GridPane>
                     <Separator />
-                    <Button fx:id="btnRegistrarProveedor" onAction="#onRegistrarProveedor" prefWidth="160" text="Registrar proveedor" />
+                    <HBox spacing="8">
+                        <Button fx:id="btnRegistrarProveedor" onAction="#onRegistrarProveedor" prefWidth="160" text="Registrar proveedor" />
+                        <Button onAction="#onCancelarProveedor" text="Cancelar" />
+                    </HBox>
                 </VBox>
 
                 <VBox spacing="8" HBox.hgrow="ALWAYS">
@@ -70,11 +73,15 @@
                             <TableColumn fx:id="colSucursal" prefWidth="108.0" text="Sucursal" />
                         </columns>
                     </TableView>
+                    <HBox spacing="8">
+                        <Button onAction="#onEditarProveedor" text="Editar" />
+                        <Button onAction="#onEliminarProveedor" text="Eliminar" />
+                    </HBox>
                 </VBox>
             </HBox>
         </Tab>
 
-        <!-- ===================== ARTÍCULOS ===================== -->
+
         <Tab text="Artículos">
             <HBox spacing="16">
                 <padding>
@@ -174,12 +181,11 @@
                         <Separator />
                         <HBox spacing="8">
                             <Button fx:id="btnRegistrar" defaultButton="true" onAction="#onRegistrar" prefWidth="130" text="Registrar" />
-                            <Button fx:id="btnCancelar" onAction="#onCancelar" text="Cancelar edición" />
+                            <Button onAction="#onCancelar" text="Cancelar edición" />
                         </HBox>
                     </VBox>
                 </ScrollPane>
 
-                <!-- Tabla de artículos -->
                 <VBox spacing="8" HBox.hgrow="ALWAYS">
                     <TableView fx:id="tabla" VBox.vgrow="ALWAYS">
                         <columns>
@@ -196,6 +202,7 @@
                         </columns>
                     </TableView>
                     <HBox spacing="8">
+                        <Button onAction="#onEliminar" text="Eliminar" />
                         <Button onAction="#onEditar" text="Editar" />
                         <Button onAction="#onAvanzarEstado" text="Avanzar estado" />
                     </HBox>
@@ -204,6 +211,5 @@
         </Tab>
     </TabPane>
 
-    <!-- Área de mensajes -->
     <Label fx:id="lblMensaje" maxWidth="Infinity" minHeight="34" wrapText="true" />
 </VBox>

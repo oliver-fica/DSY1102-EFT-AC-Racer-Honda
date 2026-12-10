@@ -89,9 +89,4 @@ public class Proveedor {
             throw new IllegalArgumentException("La sucursal debe ser 'Santiago' o 'Rancagua'.");
         }
     }
-
-    @Override
-    public String toString() {
-        return nombre + " (" + rut + ")";
-    }
 }

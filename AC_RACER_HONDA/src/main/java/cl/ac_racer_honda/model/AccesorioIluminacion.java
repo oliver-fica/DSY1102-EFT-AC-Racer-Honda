@@ -34,30 +34,8 @@ public class AccesorioIluminacion extends ArticuloHonda implements AplicaGaranti
         return original;
     }
 
-    public String getOriginalTexto() {
-            if (original) {
-                return "Si";
-            } else {
-                return "No";
-            }
-        }
-
     public void setOriginal(boolean original) {
         this.original = original;
-    }
-
-    public void setOriginalTexto(String valor) {
-        if (valor == null || valor.isBlank()) {
-            throw new IllegalArgumentException("Debe indicar si es original ('Si' o 'No').");
-        }
-        String normalizada = valor.trim();
-        if (normalizada.equalsIgnoreCase("Si") || normalizada.equalsIgnoreCase("Sí")) {
-            this.original = true;
-        } else if (normalizada.equalsIgnoreCase("No")) {
-            this.original = false;
-        } else {
-            throw new IllegalArgumentException("El valor de original debe ser 'Si' o 'No'.");
-        }
     }
 
     @Override

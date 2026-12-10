@@ -15,7 +15,6 @@ public abstract class ArticuloHonda{
     private int precioBase;
     private int idProveedor;
 
-
     protected ArticuloHonda(String codigo, int idProveedor, String nombre, String modelo, int anioFabricacion, String condicion, int precioBase) {
         setCodigo(codigo);
         setIdProveedor(idProveedor);
