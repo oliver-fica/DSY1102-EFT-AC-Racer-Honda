@@ -35,8 +35,18 @@ public class Proveedor {
             throw new IllegalArgumentException("El RUT no puede estar vacío.");
         }
         String limpio = rut.trim().toUpperCase();
-        if (limpio.length() > 12) {
-            throw new IllegalArgumentException("El RUT no puede superar los " + 12 + " caracteres.");
+        int guion = limpio.indexOf('-');
+        if (guion < 7 || guion > 8 || guion != limpio.length() - 2) {
+            throw new IllegalArgumentException("El RUT debe tener el formato 12345678-5 (sin puntos y con guion).");
+        }
+        for (int i = 0; i < guion; i++) {
+            if (!Character.isDigit(limpio.charAt(i))) {
+                throw new IllegalArgumentException("El RUT solo puede contener dígitos antes del guion.");
+            }
+        }
+        char verificador = limpio.charAt(limpio.length() - 1);
+        if (!Character.isDigit(verificador) && verificador != 'K') {
+            throw new IllegalArgumentException("El dígito verificador debe ser un número o 'K'.");
         }
         this.rut = limpio;
     }
